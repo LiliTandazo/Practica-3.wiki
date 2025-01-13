@@ -97,7 +97,8 @@ done
 ## **Script 2:**
 Validar el usuario o grupo que exista, caso contrario mostrar mensaje de error hacemos lo siguiente:
 
-`#!/bin/bash
+`
+#!/bin/bash
 read -p "jairo2006" usuario
 
 if getent passwd "$jairo" > /dev/null 2>&1; then

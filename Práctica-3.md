@@ -8,12 +8,15 @@ El comando **awk** te permite explorar archivos y llevar a cabo determinadas acc
 **El manejo de scripts** involucra la creación, edición y ejecución de archivos de texto que contienen una serie de comandos para automatizar tareas en un sistema operativo. Estos scripts se utilizan para tareas repetitivas y pueden estar escritos en varios lenguajes de scripting, como Bash o Python. El proceso incluye la creación del script, su edición para corregir errores o agregar funcionalidades, la ejecución para realizar tareas automatizadas, la depuración para resolver problemas, y el mantenimiento para actualizaciones futuras. Los scripts son herramientas útiles para ahorrar tiempo y reducir errores en procesos rutinarios.
 ## **Objetivos**
 ### **Objetivo General**
+* Desarrollar script en bash dentro del entorno de Linux para la automatización de tareas de procesamiento de texto y extracción de información del sistema.
 ### **Objetivos Específicos**
+* Automatizar la extracción y visualización de información de texto mediante scripts.
+* Evaluar un correcto funcionamiento de scripts desarrollados en bash aplicando criterios de adaptabilidad a cambios futuros.
 # **Desarrollo**
-## **Guión 1**
-## **Guión 2**
-## **Guión 3**
-## **Guión 4**
+## **Script 1:**
+## **Script 2:**
+## **Script 3:**
+## **Script 4:**
 # **Conclusiones**
 # **Recomendaciones**
 # **Referencias**

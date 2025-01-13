@@ -39,8 +39,11 @@ Para generar un script en bash a través de menú se hace lo siguiente:
 #Función para listar los grupos:
 
 `listar_grupos() {
+
     echo "Grupos existentes en el sistema"
+
     cut -d: -f1 /etc/group
+
 }`
 
 #Función para listar las terminales disponibles:
@@ -109,6 +112,7 @@ Validar el usuario o grupo que exista, caso contrario mostrar mensaje de error h
 
 `
 #!/bin/bash
+
 read -p "jairo2006" usuario
 
 if getent passwd "$jairo" > /dev/null 2>&1; then

@@ -28,26 +28,30 @@ Para generar un script en bash a través de menú se hace lo siguiente:
 * Configuramos nuestro menú.
 `#!/bin/bash
 
-#Función para listar los usuarios
-listar_usuarios() {
+#Función para listar los usuarios:
+
+`listar_usuarios() {
     echo "Usuarios existentes en el sistema"
     cut -d: -f1 /etc/passwd
-}
+}`
 
-#Función para listar los grupos
-listar_grupos() {
+#Función para listar los grupos:
+
+`listar_grupos() {
     echo "Grupos existentes en el sistema"
     cut -d: -f1 /etc/group
-}
+}`
 
-#Función para listar las terminales disponibles
-listar_terminales() {
+#Función para listar las terminales disponibles:
+
+`listar_terminales() {
     echo "Terminales disponibles en el sistema"
     who -a | awk '{print $1, $2, $3}' | sort | uniq
-}
+}`
 
-#Función para mostrar los grupos de un usuario
-mostrar_grupos_usuario() {
+#Función para mostrar los grupos de un usuario:
+
+`mostrar_grupos_usuario() {
     read -p "Introduce el nombre de usuario: " usuario
     if id "$usuario" &>/dev/null; then
         echo "Grupos a los que pertenece el usuario $usuario:"
@@ -55,10 +59,11 @@ mostrar_grupos_usuario() {
     else
         echo "Error: el usuario '$usuario' no existe."
     fi
-}
+}`
 
-#Función para mostrar información de un usuario
-info_usuario() {
+#Función para mostrar información de un usuario:
+
+`info_usuario() {
     read -p "Introduce el nombre de usuario: " usuario
     if id "$usuario" &>/dev/null; then
         echo "Información del usuario $usuario:"
@@ -66,10 +71,11 @@ info_usuario() {
     else
         echo "Error: el usuario '$usuario' no existe."
     fi
-}
+}`
 
-#Menú principal
-while true; do
+#Menú principal:
+
+`while true; do
     echo "Seleccione una opción:"
     echo "1) Listar usuarios existentes"
     echo "2) Listar grupos existentes"
@@ -88,12 +94,14 @@ while true; do
         *) echo "Opción no válida. Intente de nuevo." ;;
     esac
     echo ""
-done
+done`
 `
 * Damos permisos de ejecución.
+
 `chmod +x Menu.sh`
 
 * Ejecutamos el script.
+
 `./Menu.sh`
 ## **Script 2:**
 Validar el usuario o grupo que exista, caso contrario mostrar mensaje de error hacemos lo siguiente:

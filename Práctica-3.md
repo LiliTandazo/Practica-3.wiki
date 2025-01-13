@@ -96,6 +96,7 @@ done
 `./Menu.sh`
 ## **Script 2:**
 Validar el usuario o grupo que exista, caso contrario mostrar mensaje de error hacemos lo siguiente:
+
 `#!/bin/bash
 read -p "jairo2006" usuario
 

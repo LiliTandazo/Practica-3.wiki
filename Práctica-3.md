@@ -1,5 +1,6 @@
 # **Resumen**
 # **Introducción**
+El comando **awk**
 ## **Objetivos**
 ### **Objetivo General**
 ### **Objetivos Específicos**

@@ -21,9 +21,98 @@ Para generar un script en bash a través de menú se hace lo siguiente:
 * Luego con nano se crea el menú.
 
 `# nano Menu.sh`
+* Después mostramos los archivos que contiene shell
+`cat /etc/shells`
+
+* Configuramos nuestro menú.
+`#!/bin/bash
+
+# Función para listar los usuarios
+listar_usuarios() {
+    echo "Usuarios existentes en el sistema"
+    cut -d: -f1 /etc/passwd
+}
+
+# Función para listar los grupos
+listar_grupos() {
+    echo "Grupos existentes en el sistema"
+    cut -d: -f1 /etc/group
+}
+
+# Función para listar las terminales disponibles
+listar_terminales() {
+    echo "Terminales disponibles en el sistema"
+    who -a | awk '{print $1, $2, $3}' | sort | uniq
+}
+
+# Función para mostrar los grupos de un usuario
+mostrar_grupos_usuario() {
+    read -p "Introduce el nombre de usuario: " usuario
+    if id "$usuario" &>/dev/null; then
+        echo "Grupos a los que pertenece el usuario $usuario:"
+        id -nG "$usuario"
+    else
+        echo "Error: el usuario '$usuario' no existe."
+    fi
+}
+
+# Función para mostrar información de un usuario
+info_usuario() {
+    read -p "Introduce el nombre de usuario: " usuario
+    if id "$usuario" &>/dev/null; then
+        echo "Información del usuario $usuario:"
+        id "$usuario"
+    else
+        echo "Error: el usuario '$usuario' no existe."
+    fi
+}
+
+# Menú principal
+while true; do
+    echo "Seleccione una opción:"
+    echo "1) Listar usuarios existentes"
+    echo "2) Listar grupos existentes"
+    echo "3) Listar terminales disponibles"
+    echo "4) Mostrar grupos de un usuario"
+    echo "5) Mostrar información de un usuario"
+    echo "6) Salir"
+    read -p "Opción: " opcion
+    case $opcion in
+        1) listar_usuarios ;;
+        2) listar_grupos ;;
+        3) listar_terminales ;;
+        4) mostrar_grupos_usuario ;;
+        5) info_usuario ;;
+        6) echo "Saliendo..."; exit 0 ;;
+        *) echo "Opción no válida. Intente de nuevo." ;;
+    esac
+    echo ""
+done
+`
+* Damos permisos de ejecución.
+`chmod +x Menu.sh`
+
+* Ejecutamos el script.
+`./Menu.sh`
 ## **Script 2:**
+Validar el usuario o grupo que exista, caso contrario mostrar mensaje de error hacemos lo siguiente:
+`#!/bin/bash
+read -p "jairo2006" usuario
+
+if getent passwd "$jairo" > /dev/null 2>&1; then
+else
+    echo "Error: El usuario '$usuario' no existe."
+`
 ## **Script 3:**
+Para subir el archivo logs al servidor se hace lo siguiente usando SCP:
+`scp ~/Descargas/documentos [jairo2006@192.168.18.12:/home/admin/descargas/](mailto:jairo2006@192.168.18.12:/home/admin/descargas/)` 
 ## **Script 4:**
+Hacer un filtrado *awk* para ver la lista con valores únicos de ¨Nombre completo de usuario¨, ¨Nombre de evento¨ e ¨Dirección IP¨ hacemos lo siguiente:
+`awk -F',' 'NR > 1 {print $2}' logs.csv | sort | uniq > usuarios_unicos.txt
+awk -F',' 'NR > 1 {print $7}' logs.csv | sort | uniq > eventos_unicos.txt
+awk -F',' 'NR > 1 {print $9}' logs.csv | sort | uniq > ips_unicas.txt
+`
+
 # **Conclusiones**
 # **Recomendaciones**
 # **Referencias**

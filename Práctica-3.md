@@ -22,30 +22,31 @@ Para generar un script en bash a través de menú se hace lo siguiente:
 
 `# nano Menu.sh`
 * Después mostramos los archivos que contiene shell
+
 `cat /etc/shells`
 
 * Configuramos nuestro menú.
 `#!/bin/bash
 
-# Función para listar los usuarios
+#Función para listar los usuarios
 listar_usuarios() {
     echo "Usuarios existentes en el sistema"
     cut -d: -f1 /etc/passwd
 }
 
-# Función para listar los grupos
+#Función para listar los grupos
 listar_grupos() {
     echo "Grupos existentes en el sistema"
     cut -d: -f1 /etc/group
 }
 
-# Función para listar las terminales disponibles
+#Función para listar las terminales disponibles
 listar_terminales() {
     echo "Terminales disponibles en el sistema"
     who -a | awk '{print $1, $2, $3}' | sort | uniq
 }
 
-# Función para mostrar los grupos de un usuario
+#Función para mostrar los grupos de un usuario
 mostrar_grupos_usuario() {
     read -p "Introduce el nombre de usuario: " usuario
     if id "$usuario" &>/dev/null; then
@@ -56,7 +57,7 @@ mostrar_grupos_usuario() {
     fi
 }
 
-# Función para mostrar información de un usuario
+#Función para mostrar información de un usuario
 info_usuario() {
     read -p "Introduce el nombre de usuario: " usuario
     if id "$usuario" &>/dev/null; then
@@ -67,7 +68,7 @@ info_usuario() {
     fi
 }
 
-# Menú principal
+#Menú principal
 while true; do
     echo "Seleccione una opción:"
     echo "1) Listar usuarios existentes"

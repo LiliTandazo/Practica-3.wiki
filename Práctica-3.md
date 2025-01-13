@@ -32,14 +32,8 @@ Para generar un script en bash a través de menú se hace lo siguiente:
 #Función para listar los usuarios:
 
 `listar_usuarios() {
-
-
     echo "Usuarios existentes en el sistema"
-
-
     cut -d: -f1 /etc/passwd
-
-
 }`
 
 #Función para listar los grupos:
@@ -115,11 +109,11 @@ Validar el usuario o grupo que exista, caso contrario mostrar mensaje de error h
 
 #!/bin/bash
 
-`read -p "jairo2006" usuario
+read -p "jairo2006" usuario
 
 if getent passwd "$jairo" > /dev/null 2>&1; then
 else
-    echo "Error: El usuario '$usuario' no existe."`
+    echo "Error: El usuario '$usuario' no existe."
 ## **Script 3:**
 Para subir el archivo logs al servidor se hace lo siguiente usando SCP:
 
@@ -133,5 +127,24 @@ awk -F',' 'NR > 1 {print $9}' logs.csv | sort | uniq > ips_unicas.txt
 `
 
 # **Conclusiones**
+*El comando awk* es una herramienta poderosa y versátil para la manipulación y procesamiento de archivos de texto en sistemas Unix y Linux. Permite a los usuarios buscar patrones específicos, realizar cálculos y modificar datos directamente desde la línea de comandos. Su lenguaje de scripting propio facilita la automatización de tareas repetitivas, lo que lo convierte en una herramienta esencial para administradores de sistemas y desarrolladores.
+
+*El manejo de scripts* implica la creación, edición y ejecución de archivos de texto que contienen una serie de comandos para automatizar tareas en un sistema operativo. Los scripts, escritos en lenguajes como Bash o Python, son herramientas valiosas que permiten a los usuarios automatizar procesos repetitivos, ahorrar tiempo y reducir errores. Al utilizar scripts, se pueden realizar tareas de administración del sistema, procesamiento de datos, generación de informes y mucho más de manera eficiente.
+
+Estas herramientas son fundamentales para mejorar la productividad y la gestión de sistemas en entorno Linux.
 # **Recomendaciones**
+*Comando *awk**
+1. Escribir y ejecutar scripts.
+2. Usar variables y matrices.
+3.Manipular cadenas y números.
+4. Manejo de caracteres especiales y patrones.
+5. Combinación con otros comandos.
+*Manejo de los Scripts*
+1. Mantén tus scripts organizados.
+2. Prueba tus scripts.
+3. Usa nombres de variables claros.
+4. Implementa medidas de seguridad.
+5. Gestiona los permisos de forma adecuada.
+6.Registra las operaciones importantes.
+7.Planifica la ejecución de scripts.
 # **Referencias**

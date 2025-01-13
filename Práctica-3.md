@@ -139,12 +139,13 @@ Estas herramientas son fundamentales para mejorar la productividad y la gestión
 3.Manipular cadenas y números.
 4. Manejo de caracteres especiales y patrones.
 5. Combinación con otros comandos.
+
 *Manejo de los Scripts*
 1. Mantén tus scripts organizados.
 2. Prueba tus scripts.
 3. Usa nombres de variables claros.
 4. Implementa medidas de seguridad.
 5. Gestiona los permisos de forma adecuada.
-6.Registra las operaciones importantes.
-7.Planifica la ejecución de scripts.
+6. Registra las operaciones importantes.
+7. Planifica la ejecución de scripts.
 # **Referencias**

@@ -32,18 +32,21 @@ Para generar un script en bash a través de menú se hace lo siguiente:
 #Función para listar los usuarios:
 
 `listar_usuarios() {
+
+
     echo "Usuarios existentes en el sistema"
+
+
     cut -d: -f1 /etc/passwd
+
+
 }`
 
 #Función para listar los grupos:
 
 `listar_grupos() {
-
     echo "Grupos existentes en el sistema"
-
     cut -d: -f1 /etc/group
-
 }`
 
 #Función para listar las terminales disponibles:
@@ -110,15 +113,13 @@ done`
 ## **Script 2:**
 Validar el usuario o grupo que exista, caso contrario mostrar mensaje de error hacemos lo siguiente:
 
-`
 #!/bin/bash
 
-read -p "jairo2006" usuario
+`read -p "jairo2006" usuario
 
 if getent passwd "$jairo" > /dev/null 2>&1; then
 else
-    echo "Error: El usuario '$usuario' no existe."
-`
+    echo "Error: El usuario '$usuario' no existe."`
 ## **Script 3:**
 Para subir el archivo logs al servidor se hace lo siguiente usando SCP:
 

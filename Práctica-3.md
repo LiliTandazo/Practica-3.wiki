@@ -16,7 +16,11 @@ El comando **awk** te permite explorar archivos y llevar a cabo determinadas acc
 ## **Script 1:**
 Para generar un script en bash a través de menú se hace lo siguiente:
 * Primero se ingresa en superusuario.
-`su -`
+
+`$ su -`
+* Luego con nano se crea el menú.
+
+`# nano Menu.sh`
 ## **Script 2:**
 ## **Script 3:**
 ## **Script 4:**

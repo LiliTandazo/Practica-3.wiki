@@ -149,3 +149,11 @@ Estas herramientas son fundamentales para mejorar la productividad y la gestión
 6. Registra las operaciones importantes.
 7. Planifica la ejecución de scripts.
 # **Referencias**
+[Comando AWK:]
+(https://www.ionos.com/es-us/digitalguide/servidores/configuracion/comando-awk-de-linux/?srsltid=AfmBOooKK8enTbOzsX57oISMBa2UkZzeATQTnmdgyBEmm8CNN46aksBI)
+[Manejo de los Scritps:]
+(https://www.inboundcycle.com/diccionario-marketing-online/script)
+[Uso de AWK:]
+(https://es.linkedin.com/advice/0/what-some-tips-using-awk-command-linux-skills-operating-systems-xyvbf?lang=es&lang=es)
+[Uso de Scritps:]
+(https://axarnet.es/blog/bash-script)

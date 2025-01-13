@@ -26,7 +26,8 @@ Para generar un script en bash a través de menú se hace lo siguiente:
 `cat /etc/shells`
 
 * Configuramos nuestro menú.
-`#!/bin/bash
+
+#!/bin/bash
 
 #Función para listar los usuarios:
 
@@ -95,7 +96,7 @@ Para generar un script en bash a través de menú se hace lo siguiente:
     esac
     echo ""
 done`
-`
+
 * Damos permisos de ejecución.
 
 `chmod +x Menu.sh`

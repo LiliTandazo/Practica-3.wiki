@@ -105,9 +105,11 @@ else
 `
 ## **Script 3:**
 Para subir el archivo logs al servidor se hace lo siguiente usando SCP:
+
 `scp ~/Descargas/documentos [jairo2006@192.168.18.12:/home/admin/descargas/](mailto:jairo2006@192.168.18.12:/home/admin/descargas/)` 
 ## **Script 4:**
 Hacer un filtrado *awk* para ver la lista con valores únicos de ¨Nombre completo de usuario¨, ¨Nombre de evento¨ e ¨Dirección IP¨ hacemos lo siguiente:
+
 `awk -F',' 'NR > 1 {print $2}' logs.csv | sort | uniq > usuarios_unicos.txt
 awk -F',' 'NR > 1 {print $7}' logs.csv | sort | uniq > eventos_unicos.txt
 awk -F',' 'NR > 1 {print $9}' logs.csv | sort | uniq > ips_unicas.txt

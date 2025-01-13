@@ -125,7 +125,25 @@ Hacer un filtrado *awk* para ver la lista con valores únicos de ¨Nombre comple
 awk -F',' 'NR > 1 {print $7}' logs.csv | sort | uniq > eventos_unicos.txt
 awk -F',' 'NR > 1 {print $9}' logs.csv | sort | uniq > ips_unicas.txt
 `
+*Se seleccione un nombre completo de usuario y de tal usuario visualice ¨Nombre de evento¨ y la marca de tiempo.
+#!/bin/bash
 
+read -p "JAIRO EDUARDO SISALEMA TONATO: " usuario
+
+if grep -q "$usuario" usuarios_unicos.txt; then
+    # Filtrar datos del usuario
+    awk -F',' -v user="$usuario" 'NR==1 || $2==user {print $7";"$1}' logs.csv > "${usuario// /}-$(date +%d%m_%Y).csv"
+    echo "Archivo generado: ${usuario// /}-$(date +%d%m_%Y).csv"
+else
+    echo "Error: JAIRO EDUARDO SISALEMA TONATO'$usuario'"
+fi
+
+*De esa selección generar un archivo de salida separado por ¨;¨ con el nombre de archivo ¨usuario-fechaActual.csv¨
+
+fecha_actual=$(date +'%d_%m_%Y')
+archivo_salida="${nombre_usuario// /_}-${fecha_actual}.csv"
+awk -F',' -v usuario="$nombre_usuario" '$2 == usuario {print $7 ";" $1}' logs.csv > "$archivo_salida"
+echo "Archivo CSV generado: $archivo_salida"
 # **Conclusiones**
 *El comando awk* es una herramienta poderosa y versátil para la manipulación y procesamiento de archivos de texto en sistemas Unix y Linux. Permite a los usuarios buscar patrones específicos, realizar cálculos y modificar datos directamente desde la línea de comandos. Su lenguaje de scripting propio facilita la automatización de tareas repetitivas, lo que lo convierte en una herramienta esencial para administradores de sistemas y desarrolladores.
 
